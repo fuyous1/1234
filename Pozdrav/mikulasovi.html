@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Pozdrav od třídy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Pozdrav od třídy ❤️</h1>
+</header>
+
+<main class="grid-container">
+
+<!-- BLOK STUDENTA -->
+<section class="card_nazar">
+
+    <h2>Nazar</h2>
+    <img src="images/nazar.jpg" alt="Nazar" class="card_nazar_image">
+
+    <p> 
+        Brzké uzdravení! Doufám, že se brzy budeš cítit lépe a vrátíš se do školy.
+    </p>
+</section>
+
+ <!-- BLOK STUDENTA -->
+    <section class="card_vaclav">
+        <h2>Mikuláš</h2>
+        <p>Ahoj Mikuláši! <br> Celá třída IT-3 na tebe myslí. Posílám trochu virtuální energie na rychlé dobití baterek! ⚡</p>
+        <div class="battery-container">
+            <div class="battery-body">
+                <div class="battery-level"></div>
+            </div>
+            <div class="battery-nipple"></div>
+        </div>
+        <p class="loading-text">Načítání zdraví: <span class="percent">99%</span></p>
+    </section>
+    
+<section class="card_Bublak">
+    <h2>Tomáš Bublák</h2>
+    <p>
+        Čau!  
+       Slyšel jsem, že budeš dlouho doma . Solidní dovolená 😆, ale i tak přeju brzké uzdravení.
+    </p>
+</section>
+
+<section class="card_mates">
+    <h2>mates</h2>
+    <p>
+        Ahoj Miki,  
+        přeji ti brzké uzdravení a hodně síly do dalších dní.
+    </p>
+    <p><img width="200px" src="images/Hello Kitty Pink GIF.gif" alt="mates"></p>
+</section>
+
+
+<section class="card_manapavel">
+    <h2>Pavel Mana</h2>
+    <p>
+        Ahoj!  
+        Drž se, ať se ti brzy dobře uzdravuje a máš klid na odpočinek.
+    </p>
+</section>
+
+    <!-- BLOK STUDENTA -->
+<section class="card_Erik">
+    <h2>Erik</h2>
+    <p>
+        Ahoj Miki,  
+        Přejeme ti brzké uzdravení a ať se co nejdřív vrátíš zpátky do školy.
+   <div class="tenor-gif-embed" data-postid="13501064253511450456" data-share-method="host" data-aspect-ratio="2.52874" data-width="100%"><a href="https://tenor.com/view/lgbtq-bi-bisexual-nyan-cat-nyan-gif-13501064253511450456">Lgbtq Bi Sticker</a>from <a href="https://tenor.com/search/lgbtq-stickers">Lgbtq Stickers</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+    </p>
+</section>
+
+
+<section class="card_natalie">
+    <h2>Natálie</h2>
+    <p>
+        Ahoj, Miki! Posílám ti pozdrav z tvého oblíbeného světa Minecraftu. Doufám, že se doma nenudíš a nechybí ti škola. Brzké uzdravení!
+        <div class="obrazek">
+            <img src="images/minecraft.png" alt="Minecraft obrázek">
+        </div> 
+    </p>
+</section>
+
+<section class="card_zabojnikova">
+
+    <h2>Sabina</h2>
+    <p>
+        Ahoj!  
+        Posílám ti hodně sil a pozitivní energie. Věřím, že se ti udělá lépe a pro zkrácení tvého času doma, jsem ti vytvořila malou minihru.
+    </p>
+    <img src="vcela.jpg" alt="Sabina Zabojníková">
+    </p>
+
+    <div class="mc-game-area" id="gameArea">
+        <div id="steve"></div>
+        <div id="block"></div>
+        <div id="mc-score">Skóre: 0</div>
+    </div>
+    <button class="mc-btn" onclick="startGame()">Start / Reset</button>
+
+    <style>
+        /* Styl omezený na tvou kartu */
+        .card_zabojnikova .mc-game-area {
+            width: 300px;
+            height: 150px;
+            border: 4px solid #5d3a1a; /* Barva hlíny */
+            background-color: #87CEEB; /* Obloha */
+            position: relative;
+            overflow: hidden;
+            margin: 10px auto;
+            cursor: pointer;
+            image-rendering: pixelated;
+        }
+
+        .card_zabojnikova #steve {
+            width: 30px;
+            height: 30px;
+            background-color: #2eb0c5; /* Steve tričko */
+            border: 2px solid #000;
+            position: absolute;
+            bottom: 0;
+            left: 20px;
+        }
+
+        .card_zabojnikova #block {
+            width: 20px;
+            height: 20px;
+            background-color: #5d3a1a; /* Hlína */
+            border-top: 5px solid #55a02e; /* Tráva */
+            position: absolute;
+            bottom: 0;
+            right: -20px;
+        }
+
+        .card_zabojnikova #mc-score {
+            position: absolute;
+            top: 5px;
+            left: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 1px 1px #000;
+        }
+
+        .card_zabojnikova .mc-btn {
+            background: #55a02e;
+            color: white;
+            border: 2px solid #3d7020;
+            padding: 5px 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Animace */
+        .animate-jump {
+            animation: jump 0.5s linear;
+        }
+
+        .block-move {
+            animation: blockMove 1.5s infinite linear;
+        }
+
+        @keyframes jump {
+            0% { bottom: 0; }
+            30% { bottom: 60px; }
+            70% { bottom: 60px; }
+            100% { bottom: 0; }
+        }
+
+        @keyframes blockMove {
+            0% { right: -20px; }
+            100% { right: 300px; }
+        }
+    </style>
+
+    <script>
+        const steve = document.getElementById("steve");
+        const block = document.getElementById("block");
+        const gameArea = document.getElementById("gameArea");
+        const scoreDisplay = document.getElementById("mc-score");
+        let score = 0;
+        let isGaming = false;
+
+        function jump() {
+            if (!steve.classList.contains("animate-jump")) {
+                steve.classList.add("animate-jump");
+                setTimeout(() => {
+                    steve.classList.remove("animate-jump");
+                }, 500);
+            }
+        }
+
+        // Skok na kliknutí nebo mezerník
+        gameArea.addEventListener("mousedown", jump);
+        window.addEventListener("keydown", (e) => { if(e.code === "Space") jump(); });
+
+        function startGame() {
+            score = 0;
+            isGaming = true;
+            scoreDisplay.innerText = "Skóre: 0";
+            block.classList.add("block-move");
+            
+            let checkDead = setInterval(() => {
+                let steveBottom = parseInt(window.getComputedStyle(steve).getPropertyValue("bottom"));
+                let blockLeft = parseInt(window.getComputedStyle(block).getPropertyValue("left"));
+
+                // Kolize
+                if (blockLeft < 50 && blockLeft > 20 && steveBottom <= 20) {
+                    block.classList.remove("block-move");
+                    isGaming = false;
+                    clearInterval(checkDead);
+                    alert("Game Over! Tvé skóre: " + Math.floor(score));
+                } else if (isGaming) {
+                    score += 0.01;
+                    scoreDisplay.innerText = "Skóre: " + Math.floor(score);
+                }
+            }, 10);
+        }
+    </script>
+</section>
+
+
+<section class="card_martin">
+    <img src="images/namakan.jpg" alt="namakan">
+    <h2>Martin</h2>
+
+    <p>Mikuláši, přejeme ti, ať se brzy uzdravíš! Chybíš nám v třídě. Jsme s tebou! 💪❤️
+    </p>
+</section>
+
+<section class="card_novak">
+    <h2>Petr</h2>
+    <p>
+        Ahoj!  
+        Brzy se uzdrav! Už se těším až mi pomůžeš s programovaním.
+    </p>
+    <img src="images/novak.jpg" width="300" height="200">
+</section>
+
+<section class="card_valerie">
+    <h2>valerie</h2>
+    <p>
+        Ahoj! Drž se, Miky, nejsi v tom sám. 
+        Páteř vs. koleno = remíza, přeji Ti brzké uzdravení! Hodně sil a brzy zpátky :)    
+    <div class="obrazek">
+        <img src="images/zombik2.png" alt="zombik2">
+    </div>
+    </p>
+</section>
+
+<section class="card_butor">
+        <h2>Mikulasek</h2>
+        <p>
+            Ahoj Mikulasi, 
+            posílám ti pozdrav od Fíly a celé třídy IT-3. 
+            Doufám, že se máš dobře a brzy se uvidíme ve škole!
+        </p>
+        <img src="images/qplay.webp" alt="obrázek" style="width:100%; border-radius: 12px;">
+</section>
+
+<section class="card_manas">
+    <h2>TomasM</h2>
+    <p>
+        Ahoj Mikuláší!  
+        Doufám že se brzo uzdravíš a budeš zase nápomocný ve třídě.
+    </p>
+    <img src="images/MINECRAFT_manas.gif" width="400px" height="300px"></p>
+</section>
+
+<section id="pavel-section">
+        <button class="pavel-nav-btn pavel-prev" onclick="pavelMoveSlide(-1)">&#10094;</button>
+        <button class="pavel-nav-btn pavel-next" onclick="pavelMoveSlide(1)">&#10095;</button>
+
+        <div class="pavel-slider-track" id="pavel-track">
+
+            <div class="pavel-slide">
+                <h2>Od tvého Coding Buddyho (Pavel Bureš) 👨‍💻</h2>
+                <div style="text-align: left; padding: 0 10px;">
+                    <p style="margin-bottom: 15px;">
+                        Kámo, musím ti něco říct. Jsem fakt vděčný, že jsme parťáci. 👊
+                    </p>
+                    <p style="margin-bottom: 15px;">
+                        I když je to s tebou u toho kódování občas <strong>k nevydržení</strong> a mám chuť mlátit hlavou do stolu, jak se do toho dokážeš zamotat... stejně ti rád pomůžu. Vždycky.
+                    </p>
+                    <p>
+                        Ale nejvíc mi chybí naše <strong>Roblox Obby</strong>. Sice oba moc dobře víme, že mě prostě neporazíš <br>(na to můžeš rovnou zapomenout 😎), ale cením na tobě jednu věc: <strong>Nikdy se nevzdáváš.</strong>
+                    </p>
+                    <p style="margin-top: 15px; font-weight: bold; color: #ffcc00; text-align: center;">
+                        Takže se nevzdávej ani teď. Dej se do kupy, ať tě můžu v dalším parkouru znova porazit!
+                    </p>
+                </div>
+            </div>
+
+            <div class="pavel-slide">
+                <h2>Mini Obby</h2>
+                <canvas id="pavelObbyCanvas" width="300" height="120" class="pavel-canvas"></canvas>
+                <div style="display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 5px;">
+                    <button class="pavel-game-btn" onclick="pavelStartObby()">Start (Mezerník)</button>
+                    <span id="pavelObbyScore" style="font-size: 0.8rem;">Skóre: 0</span>
+                </div>
+                <p style="font-size: 0.7rem; margin-top: 5px; color: #666;">Překážky jsou menší, teď už to dáš.</p>
+            </div>
+
+            <div class="pavel-slide">
+                <h2>Labyrint Smrti</h2>
+                <canvas id="pavelMazeCanvas" width="240" height="240" class="pavel-canvas"></canvas>
+                <p id="pavelMazeMsg" style="font-size: 0.75rem; margin-top: 5px; min-height: 1.2em;">Zelená start, Červená smrt.</p>
+            </div>
+            
+        </div>
+        <script>
+        // ===== 1. SLIDER =====
+        let pavelCurrentSlide = 0;
+        const pavelTrack = document.getElementById('pavel-track');
+        const pavelSlides = document.querySelectorAll('.pavel-slide');
+        
+        function pavelMoveSlide(dir) {
+            pavelCurrentSlide = (pavelCurrentSlide + dir + pavelSlides.length) % pavelSlides.length;
+            pavelTrack.style.transform = `translateX(-${pavelCurrentSlide * 400}px)`;
+        }
+
+        // ===== 2. OBBY HRA (OPRAVENÁ FYZIKA) =====
+        const pCv = document.getElementById("pavelObbyCanvas");
+        const pCtx = pCv.getContext("2d");
+        let pObbyRun = false;
+        let pScore = 0;
+        let pFrame = 0;
+        
+        // Hráč a překážky
+        const pPlayer = { x: 30, y: 80, w: 15, h: 15, dy: 0, jump: -5, grav: 0.25, grounded: false };
+        let pObstacles = [];
+
+        function pavelStartObby() {
+            if(pObbyRun) return;
+            pPlayer.y = 80; pPlayer.dy = 0; pObstacles = []; pScore = 0; pFrame = 0;
+            document.getElementById("pavelObbyScore").innerText = "Skóre: 0";
+            pObbyRun = true;
+            pavelLoopObby();
+        }
+
+        function pavelJumpObby() {
+            if(!pObbyRun) pavelStartObby();
+            else if(pPlayer.grounded) { pPlayer.dy = pPlayer.jump; pPlayer.grounded = false; }
+        }
+
+        window.addEventListener("keydown", e => { 
+            if(e.code==="Space" && pObbyRun) { e.preventDefault(); pavelJumpObby(); }
+        });
+
+        function pavelLoopObby() {
+            if(!pObbyRun) return;
+            requestAnimationFrame(pavelLoopObby);
+            pCtx.clearRect(0,0, pCv.width, pCv.height);
+
+            // Fyzika
+            pPlayer.dy += pPlayer.grav;
+            pPlayer.y += pPlayer.dy;
+            if(pPlayer.y + pPlayer.h > pCv.height) { pPlayer.y = pCv.height - pPlayer.h; pPlayer.dy = 0; pPlayer.grounded = true; }
+
+            // Vykreslení
+            pCtx.fillStyle = "#4da6ff"; pCtx.fillRect(pPlayer.x, pPlayer.y, pPlayer.w, pPlayer.h);
+
+            // Překážky
+            pFrame++;
+            if(pFrame % 90 === 0) {
+                // ----- ZMĚNA ZDE: Menší překážky (max 27px místo 45px) -----
+                let h = Math.random() * 15 + 12; 
+                pObstacles.push({ x: pCv.width, y: pCv.height - h, w: 15, h: h });
+            }
+
+            for(let i=0; i<pObstacles.length; i++){
+                let o = pObstacles[i];
+                o.x -= 2;
+                pCtx.fillStyle = "#ff4d4d"; pCtx.fillRect(o.x, o.y, o.w, o.h);
+
+                // Kolize
+                if(pPlayer.x < o.x + o.w && pPlayer.x + pPlayer.w > o.x && pPlayer.y < o.y + o.h && pPlayer.y + pPlayer.h > o.y) {
+                    pObbyRun = false; 
+                    pCtx.fillStyle = "white"; pCtx.fillText("KONEC", 130, 60);
+                }
+                if(o.x + o.w < 0) { pObstacles.splice(i, 1); pScore++; document.getElementById("pavelObbyScore").innerText = "Skóre: " + pScore; i--; }
+            }
+        }
+
+        // ===== 3. BLUDIŠTĚ =====
+        const pmCv = document.getElementById('pavelMazeCanvas');
+        const pmCtx = pmCv.getContext('2d');
+        const pmMsg = document.getElementById('pavelMazeMsg');
+        const pts = 20; 
+        let pMazeOn = false;
+
+        const pMap = [
+            [1,1,1,1,1,1,1,1,1,1,1,1],
+            [1,2,0,0,1,0,0,0,0,0,0,1],
+            [1,1,1,0,1,0,1,1,1,1,0,1],
+            [1,0,0,0,0,0,0,0,0,1,0,1],
+            [1,0,1,1,1,1,1,1,0,1,0,1],
+            [1,0,1,0,0,0,0,0,0,0,0,1],
+            [1,0,1,0,1,1,1,1,1,1,0,1],
+            [1,0,0,0,1,0,0,0,0,0,0,1],
+            [1,1,1,1,1,0,1,1,1,1,1,1],
+            [1,0,0,0,0,0,0,0,0,0,0,1],
+            [1,0,1,1,1,1,1,1,1,1,3,1],
+            [1,1,1,1,1,1,1,1,1,1,1,1]
+        ];
+
+        function pavelDrawMaze() {
+            for(let r=0; r<12; r++){
+                for(let c=0; c<12; c++){
+                    let t = pMap[r][c];
+                    pmCtx.fillStyle = t===1?'#ff4d4d': t===2?'#4caf50': t===3?'#4da6ff':'#222';
+                    pmCtx.fillRect(c*pts, r*pts, pts-1, pts-1);
+                }
+            }
+        }
+        pavelDrawMaze();
+
+        pmCv.addEventListener('mousemove', e => {
+            let rect = pmCv.getBoundingClientRect();
+            let c = Math.floor((e.clientX - rect.left) / pts);
+            let r = Math.floor((e.clientY - rect.top) / pts);
+            if(r<0||c<0||r>=12||c>=12) return;
+
+            let type = pMap[r][c];
+            
+            if(type === 2 && !pMazeOn) {
+                pMazeOn = true; pmMsg.innerText = "JEDEM! Pozor na zdi!"; pmMsg.style.color = "#ffcc00";
+            }
+            if(pMazeOn) {
+                if(type === 1) { // Náraz
+                    pMazeOn = false; pmMsg.innerText = "❌ MRTVEJ!"; pmMsg.style.color = "red";
+                    pmCtx.fillStyle = "white"; pmCtx.fillRect(c*pts, r*pts, pts-1, pts-1);
+                    setTimeout(pavelDrawMaze, 200);
+                }
+                if(type === 3) { // Cíl
+                    pMazeOn = false; pmMsg.innerText = "🏆 VÍTĚZSTVÍ! 🏆"; pmMsg.style.color = "#4caf50";
+                }
+            }
+        });
+        pmCv.addEventListener('mouseleave', () => { pMazeOn = false; pmMsg.innerText = "Zelená start, Červená smrt."; pmMsg.style.color="#ccc"; });
+    </script>
+</section>
+<section class="card_Jakub">
+    <h2>Jakub</h2>
+        <p>Ahoj Mikuláši, drž se.
+    Celá třída stojí při tobě a posílá pozitivní energii.  💪</p>
+    <div class="energy-circle">
+    
+    </div>
+
+</section>
+
+
+<section class="card_dmitry">
+    
+   
+
+    <h2>Dmitry</h2>
+    <img src="images/dmitry.jpg" alt="Dmitry" class="card_dmitry_image">
+
+    <p>
+        Ahoj Mikuláši, přeji ti hodně zdraví a štěstí. Brzy se uzdrav a těšíme se na setkání ve škole!
+    </p>
+</section>
+
+<!-- BLOK STUDENTA -->
+    <section class="card">
+        <h2>Lukáš Holba</h2>
+        <p>Ahoj! Ahoj, posílám ti podporu a pozitivní myšlenky💪
+Přeju ti klid, sílu a brzké uzdravení 🍀✨</p>
+    </section>
+
+    <!-- další bloky se jen kopírují -->
+    <section class="card">
+    <h2></h2>
+    <img src="https://www.transparentpng.com/download/minecraft/xpVduo-minecraft-clipart-transparent.png" alt="Minecraft" style="max-width: 100%; height: auto; border-radius: 8px; margin: 10px 0;">
+    <p></p>
+</section>
+
+
+ <!-- další bloky se jen kopírují -->
+    <section class="card-adam">
+        <h2>Adam</h2>
+         <p>Drž se a ať se brzo uzdravíš 💪 Přeju hodně sil a snad ti Minecraft aspoň trochu zkrátí čekání 🎮</p>
+    </section>
+
+</main>
+
+<footer>
+    <p>Vytvořeno třídou IT-3 *** LEDEN 2026</p>
+</footer>
+
+</body>
+</html>
+    

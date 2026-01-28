@@ -1,0 +1,934 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #f4f6f8;
+    color: #333;
+}
+
+/* ===== HLAVIČKA ===== */
+header {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+header h1 {
+    margin-bottom: 0.5rem;
+}
+
+/* ===== GRID ===== */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 400px);
+    gap: 20px;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* ===== KARTA (BLOK STUDENTA) ===== */
+.card {
+    width: 400px;
+    height: 400px;
+
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ===== TEXT UVNITŘ KARTY ===== */
+.card h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+.card p {
+    font-size: 1rem;
+}
+
+
+/* ===== KARTA (Nazar) ===== */
+.card_nazar {
+    width: 400px;
+    height: 400px;
+
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card_nazar:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    animation: fireworks_nazar 0.6s ease-out;
+}
+
+/* ===== TEXT UVNITŘ KARTY ===== */
+.card_nazar h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+.card_nazar p {
+    font-size: 1rem;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.card_nazar_image {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: -40px;
+    margin-top: -20px;
+}
+
+/* ===== FIREWORKS ANIMATION_Nazar   ===== */
+@keyframes fireworks_nazar {
+    0% {
+        box-shadow: 
+            0 0 0 0 rgba(255, 215, 0, 0.8),
+            0 0 0 0 rgba(255, 69, 0, 0.8),
+            0 0 0 0 rgba(255, 20, 147, 0.8),
+            0 8px 20px rgba(0,0,0,0.15);
+    }
+    50% {
+        box-shadow: 
+            20px 20px 40px 10px rgba(255, 215, 0, 0.4),
+            -20px 20px 40px 10px rgba(255, 69, 0, 0.4),
+            20px -20px 40px 10px rgba(255, 20, 147, 0.4),
+            0 8px 20px rgba(0,0,0,0.15);
+    }
+    100% {
+        box-shadow: 
+            20px 20px 40px 0px rgba(255, 215, 0, 0),
+            -20px 20px 40px 0px rgba(255, 69, 0, 0),
+            20px -20px 40px 0px rgba(255, 20, 147, 0),
+            0 8px 20px rgba(0,0,0,0.15);
+    }
+    50% {
+        box-shadow: 
+            20px 20px 40px 10px rgba(255, 215, 0, 0.4),
+            -20px 20px 40px 10px rgba(255, 69, 0, 0.4),
+            20px -20px 40px 10px rgba(255, 20, 147, 0.4),
+            0 8px 20px rgba(0,0,0,0.15);
+    }
+    0% {
+        box-shadow: 
+            0 0 0 0 rgba(255, 215, 0, 0.8),
+            0 0 0 0 rgba(255, 69, 0, 0.8),
+            0 0 0 0 rgba(255, 20, 147, 0.8),
+            0 8px 20px rgba(0,0,0,0.15);
+    }
+}
+
+.card_vaclav {
+    /* Jemný barevný přechod, aby se karta trochu lišila */
+    background: linear-gradient(135deg, #fff 0%, #f0f9ff 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Kontejner pro baterii - centrování */
+.card_vaclav .battery-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+/* Tělo baterie */
+.card_vaclav .battery-body {
+    width: 80px;
+    height: 40px;
+    border: 3px solid #333;
+    border-radius: 6px;
+    padding: 3px;
+    position: relative;
+    background: white;
+}
+
+/* "Čudlík" baterie */
+.card_vaclav .battery-nipple {
+    width: 6px;
+    height: 16px;
+    background: #333;
+    border-radius: 0 3px 3px 0;
+}
+
+/* Zelená hladina energie - animace */
+.card_vaclav .battery-level {
+    height: 100%;
+    background: #4caf50; /* Zelená barva */
+    border-radius: 2px;
+    width: 0%;
+    animation: charge 2.5s infinite linear;
+    box-shadow: 0 0 5px #4caf50;
+}
+
+/* Text pod baterií */
+.card_vaclav .loading-text {
+    font-size: 0.85rem !important;
+    color: #555;
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+/* Animace nabíjení */
+@keyframes charge {
+    0% { width: 10%; background: #ff4d4d; } /* Červená - vybitá */
+    50% { background: #ffca28; } /* Žlutá */
+    100% { width: 100%; background: #4caf50; } /* Zelená - nabitá */
+}
+
+/* Hover efekt - když najedeš myší, baterka se zvětší */
+.card_vaclav:hover .battery-container {
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+.card_valerie {
+    width: 400px;
+    height: 400px;
+
+    background: rgb(77, 158, 22);
+    border-radius: 16px;
+    padding: 16px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card_valerie .obrazek img {
+    width: 150px;
+    height: 150px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.card_valerie:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ===== TEXT UVNITŘ KARTY ===== */
+.card_valerie h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+.card_valerie p {
+    font-size: 1rem;
+}
+
+/* ===== PATIČKA ===== */
+footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+
+
+.card_Bublak {
+    width: 400px;
+    height: 400px;
+
+    background: rgb(54, 233, 224);
+    border-radius: 16px;
+    padding: 16px;
+
+    box-shadow: 0 4px 10px rgba(74, 137, 255, 0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card_Bublak:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card_mates {
+    width: 400px;
+    height: 400px;
+ 
+    background: rgb(250, 104, 201);
+    border-radius: 16px;
+    padding: 16px;
+ 
+    box-shadow: 0 4px 10px rgba(74, 137, 255, 0.1);
+ 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+ 
+    text-align: center;
+ 
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+ 
+.card_mates:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card_manapavel {
+    width: 400px;
+    height: 400px;
+
+    background: rgb(95, 147, 226);
+    border-radius: 16px;
+    padding: 16px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card_manapavel:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+
+/* ===== KARTA (BLOK STUDENTA) ===== */
+.card_valerie {
+    width: 400px;
+    height: 400px;
+
+    background: rgb(77, 158, 22);
+    border-radius: 16px;
+    padding: 16px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card_valerie .obrazek img {
+    width: 150px;
+    height: 150px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.card_valerie:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ===== TEXT UVNITŘ KARTY ===== */
+.card_valerie h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+.card_valerie p {
+    font-size: 1rem;
+}
+
+.card_natalie {
+    width: 400px;
+    height: 400px;
+
+    background: rgb(10, 236, 150);
+    border-radius: 16px;
+    padding: 16px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card_natalie:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ===== TEXT UVNITŘ KARTY ===== */
+.card_natalie h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+.card_natalie p {
+    font-size: 1rem;
+}
+
+.card_natalie .obrazek img {
+    width: 100%;
+    height: 200px;
+    border-radius: 0px;
+}
+
+/* ===== PATIČKA ===== */
+footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+.card_Erik {
+    width: 400px;
+    height: 400px;
+ 
+    background: rgba(255, 255, 255, 0.521);
+    border-radius: 16px;
+    padding: 16px;
+ 
+    box-shadow: 0 4px 10px rgba(74, 137, 255, 0.1);
+ 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+ 
+    text-align: center;
+ 
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+ 
+.card_Erik:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.15);
+}
+
+/* ===== KARTA (BLOK STUDENTA) ===== */
+.card_martin {
+    width: 400px;
+    height: 400px;
+
+    background: rgb(0, 255, 128);
+    border-radius: 16px;
+    padding: 16px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card_martin:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+
+}
+
+.card_martin img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 16px;
+}
+
+/* ===== TEXT UVNITŘ KARTY ===== */
+.card_martin h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+.card_martin p {
+    font-size: 1rem;
+}
+
+
+
+.card_martin2 {
+    width: 400px;
+    height: 400px;
+
+    background: rgb(144, 104, 255);
+    border-radius: 16px;
+    padding: 16px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.card_martin2:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card_martin2:hover img {
+    opacity: 1;
+}
+
+.card_martin2:hover h2,
+.card_martin2:hover p {
+    color: white;
+}
+
+.card_martin2 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 16px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+/* ===== TEXT UVNITŘ KARTY ===== */
+.card_martin2 h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+.card_martin2 p {
+    font-size: 1rem;
+}
+
+.card_novak {
+    width: 400px;
+    height: 400px;
+    background: rgb(148, 226, 58);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card_novak:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.card_butor {
+    width: 400px;
+    height: 400px;
+
+    background: rgba(255, 255, 255, 0.103);
+    border-radius: 16px;
+    padding: 16px;
+
+    box-shadow: 0 4px 10px rgb(255, 0, 0);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card_butor:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgb(255, 0, 0);
+}
+
+
+.card_manas {
+    width: 400px;
+    height: 400px;
+
+    background: rgb(146, 122, 122);
+    border-radius: 16px;
+    padding: 16px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card_manas:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+#pavel-section {
+        position: relative;
+        width: 400px;  /* Pevná šířka dle zadání */
+        height: 400px; /* Pevná výška dle zadání */
+        background: #1e1e1e;
+        border: 2px solid #444;
+        border-radius: 12px;
+        overflow: hidden;
+        margin: 20px auto; /* Vycentrování, pokud je v bloku */
+        font-family: 'Segoe UI', sans-serif;
+        color: #e0e0e0;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    /* Slider logika */
+    .pavel-slider-track {
+        display: flex;
+        height: 100%;
+        transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .pavel-slide {
+        min-width: 400px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    /* Texty */
+    .pavel-slide h2 { color: #ffcc00; margin: 0 0 10px 0; font-size: 1.4rem; }
+    .pavel-slide p { font-size: 0.9rem; line-height: 1.4; color: #ccc; margin-bottom: 10px; }
+
+    /* Navigace */
+    .pavel-nav-btn {
+        position: absolute; top: 50%; transform: translateY(-50%);
+        background: rgba(0,0,0,0.4); color: white; border: none;
+        width: 30px; height: 30px; border-radius: 50%;
+        cursor: pointer; z-index: 20; font-weight: bold;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .pavel-prev { left: 10px; }
+    .pavel-next { right: 10px; }
+    .pavel-nav-btn:hover { background: #ffcc00; color: black; }
+
+    /* Hry Canvas */
+    .pavel-canvas {
+        background: #252525;
+        border-radius: 6px;
+        border: 1px solid #555;
+        display: block;
+        margin: 0 auto;
+    }
+    
+    .pavel-game-btn {
+        background: #4da6ff; color: #000; border: none;
+        padding: 5px 12px; border-radius: 4px; cursor: pointer;
+        margin-top: 5px; font-weight: bold; font-size: 0.8rem;
+    }
+    .pavel-game-btn:hover { background: #80c1ff; }
+
+
+
+
+    .card_Jakub{
+    width: 400px;
+    height: 400px;
+
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card_Jakub:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ===== TEXT UVNITŘ KARTY ===== */
+.card_Jakub h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+.card_Jakub p {
+    font-size: 1rem;
+}
+
+/* ===== ENERGY CIRCLE ANIMACE ===== */
+.energy-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffeb3b 0%, #ffc107 50%, rgba(255, 193, 7, 0) 100%);
+    margin: 20px 0;
+    box-shadow: 0 0 30px rgba(255, 235, 59, 0.8);
+    animation: energy-pulse 2s ease-in-out infinite;
+}
+
+@keyframes energy-pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 30px rgba(255, 235, 59, 0.8), inset 0 0 30px rgba(255, 235, 59, 0.6);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 50px rgba(255, 235, 59, 1), inset 0 0 50px rgba(255, 235, 59, 0.4);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 30px rgba(255, 235, 59, 0.8), inset 0 0 30px rgba(255, 235, 59, 0.6);
+        opacity: 1;
+    }
+}
+
+
+.card_dmitry {
+    width: 400px;
+    height: 400px;
+
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card_dmitry:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card_dmitry {
+    width: 400px;
+    height: 400px;
+
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card_dmitry:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    animation: firework_dmitry 0.6s ease-out;
+}
+
+
+/* ===== TEXT UVNITŘ KARTY ===== */
+.card_dmitry h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+.card_dmitry p {
+    font-size: 1rem;
+}
+
+.card_dmitry_image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+}
+
+@keyframes firework_dmitry {
+ 0% {
+    box-shadow:
+    0 0 0 0 hsla(187, 98%, 48%, 0),
+    0 0 0 0 rgba(0, 255, 200, 0),  
+    0 0 0 0 rgba(0, 255, 13, 0),
+    0 8px 20px rgba(0,0,0,0.15);
+ }
+ 50% {
+    box-shadow:
+    20px 20px 40px 0 rgba(160, 0, 80, 0.25),
+    -20px 20px 40px 0 rgba(118, 0, 148, 0.25),
+    20px -20px 40px 0 rgba(136, 0, 148, 0.25),
+    0 8px 20px rgba(0,0,0,0.15);
+ }
+ 100% {
+    box-shadow:
+    20px 20px 40px 0 rgba(255,0,0,0),
+    -20px 20px 40px 0 rgba(0,255,0,0),
+    20px -20px 40px 0 rgba(0,0,255,0),
+    0 8px 20px rgba(0,0,0,0.15);
+ } 
+}
+
+
+
+.card-lukas {
+    width: 300px;
+    height: 300px;
+
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-lukas:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ===== TEXT UVNITŘ KARTY ===== */
+.card-lukas h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+.card-lukas p {
+    font-size: 1rem;
+}
+
+
+.card-adam {
+    width: 400px;
+    height: 400px;
+
+    background: rgb(255, 255, 255);
+    border-radius: 16px;
+    padding: 16px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-adam:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ===== TEXT UVNITŘ KARTY ===== */
+.card-adam h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+.card-adam p {
+    font-size: 1rem;
+}
